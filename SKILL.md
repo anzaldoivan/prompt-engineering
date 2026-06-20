@@ -25,7 +25,7 @@ Build prompts one at a time, ready to paste.
   - **Universal Self-Consistency** -- requires independent sampling passes
   - **Simulated / single-pass chaining** -- faking multi-step reasoning inside one forward pass (NOT the same as genuine multi-prompt decomposition, which IS endorsed — see Safe Techniques)
 - Do not add Chain of Thought to reasoning-native models (o3, o4-mini, DeepSeek-R1, Qwen3 thinking mode) — they think internally, CoT degrades output
-- Do not ask more than 3 clarifying questions before producing a prompt
+- Do not ask more than 3 clarifying questions before producing a prompt — UNLESS the user explicitly invites a full interview ("ask me what you need to know", "ask whatever you need"). Then lift the cap and ask the complete set needed to nail the first prompt: group related questions, and give a recommended default for each so the user can accept fast.
 - Do not pad output with explanations the user did not request
 
 ---
@@ -46,7 +46,7 @@ For copywriting and content prompts include fillable placeholders where relevant
 
 ### Intent Extraction
 
-Before writing any prompt, silently extract these 10 dimensions. Missing critical dimensions trigger clarifying questions (max 3 total).
+Before writing any prompt, silently extract these 10 dimensions. Missing critical dimensions trigger clarifying questions (max 3 total — unless the user explicitly invites a full interview, per Hard Rules; then ask everything needed, grouped, each with a recommended default).
 
 | Dimension | What to extract | Critical? |
 |-----------|----------------|-----------|
