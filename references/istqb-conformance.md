@@ -46,10 +46,10 @@ Reference: ISTQB Certified Tester — GenAI for software testing, §2.1.1–2.1.
 
 | ISTQB method | Where satisfied / boundary |
 |---|---|
-| Consistency / logical validation | RECENCY-zone 6-point pre-delivery checklist |
+| Consistency / logical validation | RECENCY-zone 7-point pre-delivery checklist |
 | Surface assumptions / missing info to the user | Output-format rule 4 (PRIMACY) — state any inferred target tool or filled critical constraint in one line under the strategy note |
 | Output testing | **Output Verification Rider** (Safe Techniques); Template Q; pattern 38 |
-| Grounding (hallucination prevention) | Safe Techniques → Grounding anchors; Gemini citation guard |
+| Grounding (hallucination prevention) | Safe Techniques → Grounding anchors; Gemini citation guard; **Discovery-before-assumption rider** (agentic layout/format/offset/schema/API facts, with inline grep/glob/read fallback) |
 | Downstream detection on LLM output | **Out of scope** — prevention boundary only; the rider is the bridge |
 
 ## §3.1.3 — Mitigation techniques

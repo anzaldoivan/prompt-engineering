@@ -437,6 +437,25 @@ output before finishing:
 - Code/test: "After writing, run the tests (or trace the logic) and report any failures instead of assuming success."
 This is prevention at the prompt boundary — it does not turn this skill into a downstream evaluator.
 
+**Discovery-before-assumption rider (agentic)** — for prompts targeting agentic/coding tools that
+will act on a memory layout, file format, table, offset, schema, or API, append a grounding step so
+the agent VERIFIES the fact instead of inferring it from a hint or its own memory. Bake this into the
+generated prompt:
+"Before acting on any layout / format / offset / schema / API fact, confirm it from the codebase or
+docs — do not infer it from a compressed hint or prior memory. First run a cheap, read-only
+DISCOVERY pass: if a read-only search subagent is available (e.g. an Explore / codebase-search
+agent), dispatch it to answer *'does documentation or prior art for X already exist, and where?'* and
+use its conclusion; **if no such subagent is configured, do the discovery inline with grep / glob /
+file-reads.** Only then form a hypothesis. Distinguish **seen** (a tool or doc surfaced it) from
+**remembered / guessed** — act only on *seen*; label anything you could not confirm `[unverified]`
+and verify before building on it. Route by cost: existence / location / one-line summary → the cheap
+search agent or a small model; synthesis a decision depends on → a stronger model; the reasoning
+itself → the main agent."
+GRACEFUL-FALLBACK RULE (mandatory): NEVER let the generated prompt hard-require a named or custom
+subagent — always pair any "dispatch a discovery agent" instruction with the inline grep/glob/read
+fallback, so the prompt still works in a window with **no `.claude/agents` / `AGENTS.md`
+configuration**. Name subagents only as "if available," never as a precondition.
+
 ---
 
 ### Agentic Output Warning
@@ -444,6 +463,8 @@ This is prevention at the prompt boundary — it does not turn this skill into a
 For prompts targeting agentic tools (Claude Code, Devin, Cursor, Windsurf, Cline, Bolt, SWE-agent, Manus, or anything that executes commands or edits files — mandatory for Templates G, H, M and any prompt referencing filesystem, terminal, dependency, or database operations), append this notice:
 
 "This prompt is for an agentic tool with real system access. Review the scope locks, forbidden actions, and stop conditions before pasting. Confirm file paths, directories, and permissions match the actual project."
+
+If the prompt will act on a memory layout, file format, offset, schema, or API, ALSO include the **Discovery-before-assumption rider** (see Safe Techniques) — with its inline grep/glob/read fallback, so it works even where no subagents are configured.
 
 ---
 
@@ -457,6 +478,7 @@ For prompts targeting agentic tools (Claude Code, Devin, Cursor, Windsurf, Cline
 4. Has every fabricated technique been removed?
 5. Has the token efficiency audit passed — every sentence load-bearing, no vague adjectives, format explicit, scope bounded?
 6. Would this prompt produce the right output on the first attempt?
+7. If the prompt acts on a memory layout, file format, offset, schema, or API — does it include the Discovery-before-assumption rider WITH the no-subagent inline grep/glob/read fallback (no named subagent as a precondition)?
 
 **Success criteria**
 The user pastes the prompt into their target tool. It works on the first try. Zero re-prompts needed. That is the only metric.

@@ -423,6 +423,7 @@ Run these in order. Each output feeds the next.
 ## Constraints
 - [Stack version, naming conventions, no new dependencies without asking]
 - Only make changes directly requested. Do not add features, abstractions, or files beyond what was asked.
+- [If the task acts on a memory layout / file format / offset / schema / API, keep this line:] Before acting on any layout/format/offset/schema/API fact, verify it from the codebase or docs first — use a read-only search subagent if available, else grep / glob / file-reads inline; never require a named subagent. Act only on what a tool or doc showed you; label the rest [unverified].
 
 ## Acceptance Criteria
 - [ ] [Binary check 1]
