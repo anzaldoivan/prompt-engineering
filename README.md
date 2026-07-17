@@ -3,7 +3,7 @@
 > A Claude Agent Skill that turns a rough idea into a single production-ready prompt for whatever AI tool you're aiming at — and stops at one prompt instead of four.
 
 ![Claude Skill](https://img.shields.io/badge/Claude-Agent%20Skill-8A2BE2)
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 Describe what you want, name the target tool (or let the skill infer it), and you get back one clean, copy-paste prompt optimized for that tool's quirks — with the framework chosen silently and every non–load-bearing word stripped out. It works across LLMs, coding agents, image/video/voice generators, automation tools, and software-testing prompts.
